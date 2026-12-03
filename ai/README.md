@@ -19,7 +19,7 @@ point back here, so editing a definition updates every project that links it.
 # from the target project's root:
 ~/.dotfiles/ai/link.sh --list                       # see what's available
 ~/.dotfiles/ai/link.sh --all                        # link everything
-~/.dotfiles/ai/link.sh code-review quality unit-test # link specific skills (+ their agents)
+~/.dotfiles/ai/link.sh cr quality unit-test          # link specific skills (+ their agents)
 ~/.dotfiles/ai/link.sh --agent knip-agent           # link a standalone agent
 ```
 
@@ -47,7 +47,7 @@ link, never the source here).
 | `/architecture-review` | `ar-agent` |
 | `/audit-changes` | (none) |
 | `/build` | (none — orchestrates other skills) |
-| `/code-review` | `cr-agent` |
+| `/cr` | `cr-agent` |
 | `/create-story` | `story-agent` |
 | `/document` | `doc-agent` |
 | `/dry-review` | `dry-agent` |
@@ -67,7 +67,7 @@ link, never the source here).
 `readme-auditor`, `story-agent` (Storybook), `style-agent`, `ut-agent` (unit tests).
 
 **Skills** (`ai/skills/`): `architecture-review`, `audit-changes`, `build`,
-`code-review`, `create-story`, `document`, `dry-review`, `quality`, `rfc-review`,
+`cr`, `create-story`, `document`, `dry-review`, `quality`, `rfc-review`,
 `style-review`, `unit-test`, `verify-issues`.
 
 ## Placeholders to adapt per project

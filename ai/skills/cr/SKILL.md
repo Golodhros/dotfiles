@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: cr
 description: Use when reviewing branch changes or unstaged changes for logic errors, unclear intent, and code quality issues before merging or committing
 disable-model-invocation: true
 ---
@@ -32,7 +32,7 @@ Dispatch the `cr-agent` via the Task tool with a prompt that includes:
 1. **The scope** — either "review unstaged changes only" or "perform a full branch review"
 2. **Any user context** — specific concerns, areas of focus, or files the user mentioned
 
-The cr-agent handles everything autonomously: generating the diff, reading plan context, reviewing, and writing findings.
+The cr-agent handles everything autonomously: generating the diff, reading plan context and `AGENTS.md` rules, reviewing, and writing findings.
 
 ### Step 3: Present Results
 

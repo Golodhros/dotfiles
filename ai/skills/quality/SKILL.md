@@ -57,7 +57,7 @@ Dispatch all four reviews concurrently:
 **Code Review (cr-agent):**
 
 - Dispatch the `cr-agent` via the Task tool
-- It reads the diff and plan context (`plan/1-high-level-plan.md`, `plan/2-implementation-plan.md`)
+- It reads the diff, plan context (`plan/1-high-level-plan.md`, `plan/2-implementation-plan.md`), and any `AGENTS.md` rules
 - Produces prioritized findings (P0-P4) written to `plan/cr-<batch>-<n>.md` files
 - Focus: logic, functionality, clarity of intent
 

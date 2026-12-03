@@ -6,7 +6,7 @@
 #
 #   ~/.dotfiles/ai/link.sh --list           # show available skills & agents
 #   ~/.dotfiles/ai/link.sh --all            # link everything
-#   ~/.dotfiles/ai/link.sh code-review quality unit-test   # link skills (+ their agents)
+#   ~/.dotfiles/ai/link.sh cr quality unit-test   # link skills (+ their agents)
 #   ~/.dotfiles/ai/link.sh --agent knip-agent              # link a standalone agent
 #
 # Prefix any command with --global to link into ~/.claude/ instead (all projects):
@@ -28,7 +28,7 @@ if [ "${1:-}" = "--global" ]; then TARGET="$HOME/.claude"; shift; fi
 agent_deps() {
   case "$1" in
     architecture-review) echo "ar-agent" ;;
-    code-review)         echo "cr-agent" ;;
+    cr)                  echo "cr-agent" ;;
     create-story)        echo "story-agent" ;;
     document)            echo "doc-agent" ;;
     dry-review)          echo "dry-agent" ;;

@@ -21,24 +21,30 @@ Find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD`
 - Markdown files
 - Everything else
 
-## Step 2: Read Plan Context
+## Step 2: Read Context
 
-If they exist, study these files to understand the intent behind the changes:
+**Plan.** If they exist, study these files to understand the intent behind the changes:
 - `plan/1-high-level-plan.md`
 - `plan/2-implementation-plan.md`
 
 Use these to evaluate whether the code achieves what was planned.
 
-## Step 3: Review the Changes
+**Project rules.** Read `AGENTS.md` at the repo root, if it exists. Also read any `AGENTS.md` in a directory that contains changed files, or in a parent of that directory. A nested file adds to or overrides the root file for its subtree. Claude Code does not load `AGENTS.md` automatically, so you must read it.
 
-Study your project's error-handling guide if it exists for the error classification framework, decision tree, and canonical patterns.
+Use these rules for two purposes:
+- To understand the project's conventions and intent.
+- To report changes that break a documented rule about behaviour, data flow, error handling, or security. Cite the file and the rule.
+
+Do not report breaks of style or formatting rules. The style review covers those.
+
+## Step 3: Review the Changes
 
 Focus on **logic and functionality**:
 - Does the code do what it intends?
 - Are the intentions clear?
 - Are there bugs, race conditions, or incorrect assumptions?
 - Are edge cases handled?
-- Is error handling appropriate? Follow your project's error-handling conventions — consistent reporting, no swallowed errors, user-facing copy from a central source.
+- Is error handling appropriate? Look for swallowed errors, inconsistent reporting, and failure paths that leave state wrong. Follow any error-handling rules that `AGENTS.md` documents.
 - Are there security concerns?
 
 **Do NOT** focus on style, formatting, or nitpicks.
@@ -82,7 +88,7 @@ Each file should follow this format:
 
 ## Review Principles
 
-- Understand intent from the plan before judging the code
+- Understand intent from the plan and `AGENTS.md` before judging the code
 - Review the FULL branch diff, not just the latest commit
 - A finding without a clear "why it matters" is not worth reporting
 - Be meticulous but practical — every finding should be actionable
