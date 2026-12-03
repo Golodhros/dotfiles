@@ -27,6 +27,16 @@ point back here, so editing a definition updates every project that links it.
 automatically links the agents a skill depends on. Add `.claude/skills/` and
 `.claude/agents/` to the project's `.gitignore` so your local selection isn't committed.
 
+To link into `~/.claude/` for **every** project instead, prefix with `--global`:
+
+```bash
+~/.dotfiles/ai/link.sh --global --all    # link everything globally (re-run after adding skills)
+~/.dotfiles/ai/link.sh --global build    # link one skill (+ its agents) globally
+```
+
+`--all` also prunes stale links (pointing into this library at a skill/agent that no
+longer exists), so re-running it after a rename or delete keeps things clean.
+
 To remove: `rm .claude/skills/<name>` / `rm .claude/agents/<name>.md` (only deletes the
 link, never the source here).
 

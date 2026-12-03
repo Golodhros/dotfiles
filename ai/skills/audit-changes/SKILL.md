@@ -1,6 +1,6 @@
 ---
 name: audit-changes
-description: Use when validating changes during development — runs type checking, tests, and linting, and fixes all errors until validation passes
+description: Use when validating changes during development in a repo whose package.json defines a `check:changed` script — runs type checking, tests, and linting via `pnpm check:changed`, and fixes all errors until validation passes. Do not use in repos without that script.
 ---
 
 # Audit Changes
