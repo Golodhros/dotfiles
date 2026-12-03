@@ -1,8 +1,6 @@
 ---
 name: create-story
 description: Use when you need to create Storybook stories for React components — dispatches the story-agent for autonomous story creation
-disable-model-invocation: true
-
 ---
 
 # Create Story

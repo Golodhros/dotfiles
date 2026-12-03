@@ -1,8 +1,6 @@
 ---
 name: quality
 description: Use after main implementation tasks are complete — runs code review, architecture review, DRY review, and style review in parallel to validate the branch before merge
-disable-model-invocation: true
-
 ---
 
 # Quality
@@ -57,24 +55,28 @@ Optionally group the diff by file type so all four reviews can consume it consis
 Dispatch all four reviews concurrently:
 
 **Code Review (cr-agent):**
+
 - Dispatch the `cr-agent` via the Task tool
 - It reads the diff and plan context (`plan/1-high-level-plan.md`, `plan/2-implementation-plan.md`)
 - Produces prioritized findings (P0-P4) written to `plan/cr-<batch>-<n>.md` files
 - Focus: logic, functionality, clarity of intent
 
 **Architecture Review (ar-agent):**
+
 - Dispatch the `ar-agent` via the Task tool
 - It reads the diff and architecture source of truth
 - Produces findings, refactoring options, and a recommendation written to `plan/architecture-review.md`
 - Focus: layering, boundaries, module/feature placement
 
 **DRY Review (dry-agent):**
+
 - Dispatch the `dry-agent` via the Task tool
 - It reads the diff and searches the full codebase for existing implementations
 - Produces findings written to `plan/dry-review.md`
 - Focus: duplicated logic, reimplemented utilities, copy-pasted mocks
 
 **Style Review (style-agent):**
+
 - Dispatch the `style-agent` via the Task tool
 - It reads the diff and validates against `STYLEGUIDE.md`
 - Produces findings written to `plan/style-review.md`

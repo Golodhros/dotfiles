@@ -42,7 +42,8 @@
         "editor.formatOnSave": true
     },
     "[typescriptreact]": {
-        "editor.formatOnSave": true
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
     "[sass]": {
         "editor.formatOnSave": true
@@ -134,4 +135,12 @@
     "diffEditor.ignoreTrimWhitespace": true,
     "diffEditor.hideUnchangedRegions.enabled": true,
     "claudeCode.preferredLocation": "panel",
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "typescriptreact": false
+    },
+    "github.copilot.nextEditSuggestions.enabled": false,
 }

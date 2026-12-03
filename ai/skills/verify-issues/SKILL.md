@@ -1,8 +1,6 @@
 ---
 name: verify-issues
 description: Use when receiving code review feedback or reported issues — verifies the issue, checks if it warrants an ESLint rule, and presents actionable options
-disable-model-invocation: true
-
 ---
 
 # Verify Issues
@@ -23,6 +21,7 @@ Triages code review feedback or reported issues: verifies the problem is real, e
 ### Step 1: Verify the Issue
 
 Read the feedback and verify:
+
 - Does the issue actually exist in the code?
 - Is it a real problem (not a false positive or misunderstanding)?
 - What is the actual impact?
@@ -32,6 +31,7 @@ If the issue does not exist or is not a real problem, report that and stop.
 ### Step 2: Evaluate as ESLint Rule Candidate
 
 If the issue is real, ask:
+
 - Could we lint for this to prevent future similar issues?
 - Is the pattern common enough to warrant a rule? (Don't lint for rare one-offs)
 - Would it cause many false positives?

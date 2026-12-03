@@ -1,8 +1,6 @@
 ---
 name: unit-test
 description: Use when you need to create, run, update, or debug unit tests — dispatches the ut-agent for autonomous test work
-disable-model-invocation: true
-
 ---
 
 # Unit Test

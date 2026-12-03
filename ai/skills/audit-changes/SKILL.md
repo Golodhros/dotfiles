@@ -1,7 +1,6 @@
 ---
 name: audit-changes
 description: Use when validating changes during development — runs type checking, tests, and linting, and fixes all errors until validation passes
-disable-model-invocation: true
 ---
 
 # Audit Changes
@@ -41,6 +40,7 @@ digraph audit {
 ### Step 2: Fix Errors (if any)
 
 If the validation fails at any step:
+
 1. Read the error output carefully
 2. Fix the root cause (type errors, test failures, lint violations)
 3. Re-run `pnpm check:changed`
