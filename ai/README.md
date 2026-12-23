@@ -1,7 +1,7 @@
 # ai/ — Personal AI Development Skills & Agents
 
 A tool-agnostic library of Claude Code **skills** and **agents** I've built for
-AI-assisted frontend development: code review, architecture review, testing, docs,
+AI-assisted frontend and backend development: code review, architecture review, testing, docs,
 DRY/style checks, story generation, and a quality umbrella that runs several at once.
 
 These are **genericized** — all company/project-specific names, commands, and internal
@@ -46,11 +46,17 @@ link, never the source here).
 |-------|-------------------|
 | `/architecture-review` | `ar-agent` |
 | `/audit-changes` | (none) |
+| `/backend-security-audit` | (none) |
 | `/build` | (none — orchestrates other skills) |
+| `/chaos-failure-injection` | (none) |
+| `/contract-test` | (none) |
 | `/cr` | `cr-agent` |
 | `/create-story` | `story-agent` |
 | `/document` | `doc-agent` |
 | `/dry-review` | `dry-agent` |
+| `/generate-api-tests` | (none) |
+| `/operational-readiness` | (none) |
+| `/perf-load-test` | (none) |
 | `/quality` | `cr-agent`, `ar-agent`, `dry-agent`, `style-agent` |
 | `/rfc-review` | (none) |
 | `/style-review` | `style-agent` |
@@ -69,6 +75,11 @@ link, never the source here).
 **Skills** (`ai/skills/`): `architecture-review`, `audit-changes`, `build`,
 `cr`, `create-story`, `document`, `dry-review`, `quality`, `rfc-review`,
 `style-review`, `unit-test`, `verify-issues`.
+
+**Backend skills**: `generate-api-tests` while building, then as pre-release gates, in
+order: `contract-test` → `perf-load-test` → `chaos-failure-injection` →
+`backend-security-audit` → `operational-readiness`. The load and chaos skills are for
+local or disposable stacks only.
 
 ## Placeholders to adapt per project
 
