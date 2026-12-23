@@ -143,4 +143,5 @@
         "typescriptreact": false
     },
     "github.copilot.nextEditSuggestions.enabled": false,
+    "js/ts.updateImportsOnFileMove.enabled": "always",
 }
